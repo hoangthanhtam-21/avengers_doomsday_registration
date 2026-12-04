@@ -126,7 +126,7 @@
 
 <script>
   // >>> Paste the Apps Script Web App URL (ends with /exec) here <<<
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxM3R2uqmHNAUEsSd9yEz7bOkB8TxS49_jluHRpzBApkEm2S_gn0MUluPq3iLnXRWld/exec';
+  const API_URL = 'PASTE_WEB_APP_URL_HERE';
 
   const $ = id => document.getElementById(id);
   let state = null, offset = 0, selected = null, submitting = false, pendingRequestId = null;
@@ -244,14 +244,14 @@
   $('submitBtn').addEventListener('click', submit);
 
   async function send(payload) {
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 40; i++) {
       try {
         const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         const d = await res.json();
         if (d.ok || (d.code !== 'BUSY' && d.code !== 'ERROR')) return d;
       } catch (e) { /* network hiccup: retry with the same requestId */ }
       showStatus('The system is processing many requests. Please do not close this page… (attempt ' + (i + 2) + ')', 'loading');
-      await sleep(800 + Math.random() * 2200);
+      await sleep(Math.min(2000 + i * 400, 7000) + Math.random() * 2500);
     }
     return { ok: false, code: 'TIMEOUT', message: 'We could not confirm your registration. Press the button again — your earlier attempt will not be duplicated.' };
   }
