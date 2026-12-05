@@ -1,294 +1,662 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AVENGERS: DOOMSDAY | Ticket Registration</title>
   <style>
-    :root{--gold:#e4bd72;--red:#a51d2d;--panel:rgba(8,12,20,.91);--muted:#b8bdc8}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#fff;background:#070a10 url('https://s3.amazonaws.com/nightjarprod/content/uploads/sites/468/2026/10/08185957/jzPwsojjFStf5lR5Nm07w2hH56G-scaled.jpg') center top/cover fixed no-repeat}
-    body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,5,12,.5),rgba(2,5,12,.9) 42%,#05070c);z-index:-1}
-    .wrap{width:min(100% - 28px,780px);margin:0 auto;padding:26px 0 52px}
-    .panel{background:var(--panel);border:1px solid rgba(228,189,114,.5);border-radius:18px;box-shadow:0 18px 60px #0009;overflow:hidden}
-    header{text-align:center;padding:30px 22px 20px;border-bottom:1px solid #ffffff20}
-    .eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:bold}
-    .title{font-size:clamp(32px,7vw,56px);line-height:1.02;margin:12px 0 8px;font-weight:900;letter-spacing:1px;text-shadow:0 3px 18px #000}
-    .subtitle{color:#d9dce3;font-size:13px;letter-spacing:2px}
-    .content{padding:22px}
-    h2{font-size:17px;color:var(--gold);margin:0 0 14px;letter-spacing:.8px}
-    .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .info{background:#ffffff0b;border:1px solid #ffffff18;border-radius:10px;padding:12px}
-    .info b{display:block;color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
-    .info span{font-size:13px;line-height:1.5;color:#f0f1f4}
-    .notice{margin:16px 0 22px;padding:14px 16px;background:#7c17252b;border-left:3px solid var(--red);border-radius:7px;color:#e6e7eb;font-size:13px;line-height:1.65}
-    .notice ul{padding-left:18px;margin:7px 0 0}
-    .clock{background:#111a29;border:1px solid #ffffff20;border-radius:12px;text-align:center;padding:16px 12px;margin:20px 0}
-    .clock small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
-    .clock strong{font-size:clamp(22px,4vw,28px);color:var(--gold);font-variant-numeric:tabular-nums}
-    .section{padding-top:20px;margin-top:20px;border-top:1px solid #ffffff20}
-    .field{margin:12px 0}
-    .field label{display:block;font-size:12px;color:#d7d9df;font-weight:bold;margin-bottom:7px}
-    .field input,.field select{width:100%;padding:13px 14px;border:1px solid #525b6b;border-radius:9px;background:#0b111d;color:#fff;font-size:16px;outline:none}
-    .field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #e4bd7230}
-    .hint{font-size:11px;color:#aeb5c2;margin-top:5px}
-    .sessions{display:grid;gap:13px}
-    .session{border:1px solid #ffffff25;border-radius:12px;padding:13px;background:#ffffff08}
-    .session h3{font-size:13px;color:#fff;margin:0 0 10px}
-    .rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .room{border:1px solid #697386;border-radius:9px;padding:10px;background:#121c2b;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:62px}
-    .room input{accent-color:var(--gold);width:17px;height:17px;flex:none}
-    .room .rname{font-size:12px;font-weight:bold}
-    .room .stock{display:block;color:#c4cad5;font-size:11px;margin-top:4px}
-    .room.selected{border:2px solid var(--gold);background:#59451e66}
-    .room.sold{background:#343943;border-color:#555b65;color:#969ba5;cursor:not-allowed;opacity:.78}
-    .room.sold .stock{color:#e0a1a7;font-weight:bold;letter-spacing:.7px}
-    .submit{width:100%;margin-top:20px;border:0;border-radius:10px;padding:15px;background:linear-gradient(100deg,#8d1728,#c12a39);color:#fff;font-size:15px;font-weight:900;letter-spacing:1.2px;cursor:pointer}
-    .submit:disabled{opacity:.45;cursor:not-allowed}
-    .linkbtn{background:none;border:0;color:var(--gold);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin-left:8px}
-    .status{display:none;padding:12px;border-radius:9px;margin-top:14px;font-size:13px;line-height:1.5}
-    .status.error{display:block;background:#7e1c2a66;border:1px solid #d75a69}
-    .status.loading{display:block;background:#1b2c43;border:1px solid #55749b}
-    .fineprint{text-align:center;color:#aab0bc;font-size:10px;margin-top:18px;line-height:1.6}
-    #waiting{padding:30px 22px 34px;text-align:center}
-    #waiting .kicker{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:2px}
-    #waiting .big{font-size:clamp(22px,5vw,30px);font-weight:900;margin:12px 0}
-    #waiting p{color:#c9ced8;font-size:13px;line-height:1.6;max-width:520px;margin:0 auto 12px}
-    #success{display:none;text-align:center;padding:0 0 26px}
-    #success img{display:block;width:100%;max-height:420px;object-fit:cover;object-position:center 25%}
-    #success .message{padding:25px 22px 8px}
-    #success h2{font-size:24px;color:var(--gold)}
-    #success p{line-height:1.7;font-size:15px}
-    .ticket{color:var(--gold);font-weight:bold}
-    @media(max-width:520px){.wrap{width:min(100% - 16px,780px);padding:10px 0 28px}.content{padding:16px}.event-grid{grid-template-columns:1fr}.rooms{grid-template-columns:1fr}.title{letter-spacing:0}}
-  </style>
-</head>
-<body>
-<div class="wrap"><main class="panel">
-  <header>
-    <div class="eyebrow">NGUYEN KHUYEN HIGH SCHOOL PRESENTS</div>
-    <div class="title">AVENGERS:<br>DOOMSDAY</div>
-    <div class="subtitle">EXCLUSIVE STUDENT SCREENING</div>
-  </header>
-
-  <section id="waiting">
-    <div class="kicker">TICKET REGISTRATION</div>
-    <div class="big" id="waitTitle">CONNECTING…</div>
-    <p id="waitMsg">Please keep this page open.</p>
-    <div class="clock" id="openBox" style="display:none;max-width:380px;margin:18px auto 0"><small>REGISTRATION OPENS IN</small><strong id="openClock">--:--:--</strong></div>
-  </section>
-
-  <div class="content" id="registration" style="display:none">
-    <section>
-      <h2>EVENT INFORMATION</h2>
-      <div class="event-grid">
-        <div class="info"><b>Organizers</b><span>Nguyen Khuyen English Department</span></div>
-        <div class="info"><b>Location</b><span>LOTTE Cinema Phú Thọ, Lotte Mart, No. 968, 3 Tháng 2 Street, Phú Thọ, Hồ Chí Minh</span></div>
-        <div class="info"><b>Show dates</b><span>December 26–27, 2026</span></div>
-        <div class="info"><b>Admission fee</b><span>60,000 VND / ticket</span></div>
-      </div>
-      <div class="notice"><b>PLEASE NOTE</b><ul>
-        <li>This special screening is exclusively for students of Nguyen Khuyen High School.</li>
-        <li>Registration closes at 11:00 PM on December 6, 2026, or earlier if all sessions are fully booked.</li>
-        <li>Each student may register for one ticket only.</li>
-        <li>Seats are not assigned. Seating is on a first-come, first-served basis.</li>
-      </ul></div>
-    </section>
-    <div class="clock"><small>Registration closes in</small><strong id="closeClock">--:--:--</strong></div>
-
-    <section class="section">
-      <h2>REGISTRATION INFORMATION</h2>
-      <div class="field"><label for="studentClass">Class</label>
-        <select id="studentClass"><option value="">Select your class</option></select></div>
-      <div class="field"><label for="fullName">Full name</label>
-        <input id="fullName" maxlength="80" placeholder="Enter your full name" autocomplete="name">
-        <div class="hint">Your name will be automatically capitalized when you finish entering it.</div></div>
-    </section>
-
-    <section class="section">
-      <h2>SELECT SHOW SESSION <span style="font-size:11px;color:#c7cbd3">(1 TICKET ONLY)</span></h2>
-      <div class="hint" style="margin:-5px 0 13px">Choose one room in one session.
-        <button class="linkbtn" type="button" id="refreshBtn">Refresh availability</button></div>
-      <div class="sessions" id="sessions"></div>
-    </section>
-
-    <button class="submit" id="submitBtn" type="button">REGISTER MY TICKET</button>
-    <div id="status" class="status"></div>
-    <div class="fineprint">Please check your class and full name carefully before submitting.<br>Organized by Nguyen Khuyen English Department</div>
-  </div>
-
-  <section id="success">
-    <img src="https://mickeyblog.com/wp-content/uploads/2025/12/AvengersDoomsday-Poster.jpeg" alt="Avengers: Doomsday movie poster">
-    <div class="message"><h2>REGISTRATION SUCCESSFUL!</h2><p id="successText"></p><p class="ticket" id="ticketText"></p>
-      <p>Please wait for the official ticket list from the English Department.</p></div>
-  </section>
-</main></div>
-
-<script>
-  // >>> Paste the Apps Script Web App URL (ends with /exec) here <<<
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxM3R2uqmHNAUEsSd9yEz7bOkB8TxS49_jluHRpzBApkEm2S_gn0MUluPq3iLnXRWld/exec';
-
-  const $ = id => document.getElementById(id);
-  let state = null, offset = 0, selected = null, submitting = false, pendingRequestId = null;
-  let formShown = false, done = false;
-
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const serverNow = () => Date.now() + offset;
-  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() :
-    'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
-
-  function fmt(ms) {
-    const d = Math.max(0, ms), days = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5),
-      m = Math.floor(d % 36e5 / 6e4), s = Math.floor(d % 6e4 / 1e3);
-    return (days ? days + 'd ' : '') + [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
-  }
-
-  /* ---------- state ---------- */
-  async function fetchState() {
-    const t0 = Date.now();
-    const res = await fetch(API_URL + '?t=' + t0, { cache: 'no-store' });
-    const s = await res.json();
-    const t1 = Date.now();
-    offset = s.serverNow - (t0 + t1) / 2;
-    applyState(s);
-  }
-
-  function applyState(s) {
-    state = s;
-    if (!$('studentClass').dataset.ready && s.classes) {
-      const sel = $('studentClass'); const groups = {};
-      s.classes.forEach(c => { const g = c.slice(0, 2); (groups[g] = groups[g] || []).push(c); });
-      Object.keys(groups).sort().forEach(g => {
-        const og = document.createElement('optgroup'); og.label = 'Grade ' + g;
-        groups[g].forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; og.appendChild(o); });
-        sel.appendChild(og);
-      });
-      sel.dataset.ready = '1';
+    :root {
+      --gold: #e4bd72;
+      --red: #a51d2d;
+      --panel: rgba(8, 12, 20, .91);
+      --muted: #b8bdc8
     }
-    renderSessions();
-  }
 
-  async function loadStateRetry() {
-    while (!state) {
-      try { await fetchState(); }
-      catch (e) {
-        $('waitTitle').textContent = 'RECONNECTING…';
-        $('waitMsg').textContent = 'Please keep this page open. Retrying automatically.';
-        await sleep(2000 + Math.random() * 2000);
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background: #070a10 url('https://s3.amazonaws.com/nightjarprod/content/uploads/sites/468/2026/10/08185957/jzPwsojjFStf5lR5Nm07w2hH56G-scaled.jpg') center top/cover fixed no-repeat
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 5, 12, .5), rgba(2, 5, 12, .9) 42%, #05070c);
+      z-index: -1
+    }
+
+    .wrap {
+      width: min(100% - 28px, 780px);
+      margin: 0 auto;
+      padding: 26px 0 52px
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(228, 189, 114, .5);
+      border-radius: 18px;
+      box-shadow: 0 18px 60px #0009;
+      overflow: hidden
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 22px 20px;
+      border-bottom: 1px solid #ffffff20
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: bold
+    }
+
+    .title {
+      font-size: clamp(32px, 7vw, 56px);
+      line-height: 1.02;
+      margin: 12px 0 8px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 0 3px 18px #000
+    }
+
+    .subtitle {
+      color: #d9dce3;
+      font-size: 13px;
+      letter-spacing: 2px
+    }
+
+    .content {
+      padding: 22px
+    }
+
+    h2 {
+      font-size: 17px;
+      color: var(--gold);
+      margin: 0 0 14px;
+      letter-spacing: .8px
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .info {
+      background: #ffffff0b;
+      border: 1px solid #ffffff18;
+      border-radius: 10px;
+      padding: 12px
+    }
+
+    .info b {
+      display: block;
+      color: var(--gold);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px
+    }
+
+    .info span {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #f0f1f4
+    }
+
+    .notice {
+      margin: 16px 0 22px;
+      padding: 14px 16px;
+      background: #7c17252b;
+      border-left: 3px solid var(--red);
+      border-radius: 7px;
+      color: #e6e7eb;
+      font-size: 13px;
+      line-height: 1.65
+    }
+
+    .notice ul {
+      padding-left: 18px;
+      margin: 7px 0 0
+    }
+
+    .clock {
+      background: #111a29;
+      border: 1px solid #ffffff20;
+      border-radius: 12px;
+      text-align: center;
+      padding: 16px 12px;
+      margin: 20px 0
+    }
+
+    .clock small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 7px
+    }
+
+    .clock strong {
+      font-size: clamp(22px, 4vw, 28px);
+      color: var(--gold);
+      font-variant-numeric: tabular-nums
+    }
+
+    .section {
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid #ffffff20
+    }
+
+    .field {
+      margin: 12px 0
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #d7d9df;
+      font-weight: bold;
+      margin-bottom: 7px
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #525b6b;
+      border-radius: 9px;
+      background: #0b111d;
+      color: #fff;
+      font-size: 16px;
+      outline: none
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px #e4bd7230
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #aeb5c2;
+      margin-top: 5px
+    }
+
+    .sessions {
+      display: grid;
+      gap: 13px
+    }
+
+    .session {
+      border: 1px solid #ffffff25;
+      border-radius: 12px;
+      padding: 13px;
+      background: #ffffff08
+    }
+
+    .session h3 {
+      font-size: 13px;
+      color: #fff;
+      margin: 0 0 10px
+    }
+
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px
+    }
+
+    .room {
+      border: 1px solid #697386;
+      border-radius: 9px;
+      padding: 10px;
+      background: #121c2b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 62px
+    }
+
+    .room input {
+      accent-color: var(--gold);
+      width: 17px;
+      height: 17px;
+      flex: none
+    }
+
+    .room .rname {
+      font-size: 12px;
+      font-weight: bold
+    }
+
+    .room .stock {
+      display: block;
+      color: #c4cad5;
+      font-size: 11px;
+      margin-top: 4px
+    }
+
+    .room.selected {
+      border: 2px solid var(--gold);
+      background: #59451e66
+    }
+
+    .room.sold {
+      background: #343943;
+      border-color: #555b65;
+      color: #969ba5;
+      cursor: not-allowed;
+      opacity: .78
+    }
+
+    .room.sold .stock {
+      color: #e0a1a7;
+      font-weight: bold;
+      letter-spacing: .7px
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 20px;
+      border: 0;
+      border-radius: 10px;
+      padding: 15px;
+      background: linear-gradient(100deg, #8d1728, #c12a39);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      cursor: pointer
+    }
+
+    .submit:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .linkbtn {
+      background: none;
+      border: 0;
+      color: var(--gold);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+      margin-left: 8px
+    }
+
+    .status {
+      display: none;
+      padding: 12px;
+      border-radius: 9px;
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    .status.error {
+      display: block;
+      background: #7e1c2a66;
+      border: 1px solid #d75a69
+    }
+
+    .status.loading {
+      display: block;
+      background: #1b2c43;
+      border: 1px solid #55749b
+    }
+
+    .fineprint {
+      text-align: center;
+      color: #aab0bc;
+      font-size: 10px;
+      margin-top: 18px;
+      line-height: 1.6
+    }
+
+    #waiting {
+      padding: 30px 22px 34px;
+      text-align: center
+    }
+
+    #waiting .kicker {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px
+    }
+
+    #waiting .big {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 900;
+      margin: 12px 0
+    }
+
+    #waiting p {
+      color: #c9ced8;
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto 12px
+    }
+
+    #success {
+      display: none;
+      text-align: center;
+      padding: 0 0 26px
+    }
+
+    #success img {
+      display: block;
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: center 25%
+    }
+
+    #success .message {
+      padding: 25px 22px 8px
+    }
+
+    #success h2 {
+      font-size: 24px;
+      color: var(--gold)
+    }
+
+    #success p {
+      line-height: 1.7;
+      font-size: 15px
+    }
+
+    .ticket {
+      color: var(--gold);
+      font-weight: bold
+    }
+
+    @media(max-width:520px) {
+      .wrap {
+        width: min(100% - 16px, 780px);
+        padding: 10px 0 28px
+      }
+
+      .content {
+        padding: 16px
+      }
+
+      .event-grid {
+        grid-template-columns: 1fr
+      }
+
+      .rooms {
+        grid-template-columns: 1fr
+      }
+
+      .title {
+        letter-spacing: 0
       }
     }
-  }
+  </style>
+</head>
 
-  /* ---------- screens ---------- */
-  function tick() {
-    if (!state || done) return;
-    const now = serverNow();
-    if (state.allSoldOut || now >= state.closesAt) {
-      showWaiting('REGISTRATION CLOSED', 'Registration is closed or all tickets have been booked.', false);
-      $('registration').style.display = 'none'; formShown = false; return;
-    }
-    if (now < state.opensAt) {
-      showWaiting('PLEASE WAIT', 'The form opens automatically at 10:00 AM on December 5, 2026. Keep this page open.', true);
-      $('openClock').textContent = fmt(state.opensAt - now);
-      return;
-    }
-    if (!formShown) {
-      formShown = true;
-      $('waiting').style.display = 'none';
-      $('registration').style.display = 'block';
-      // spread the first availability refresh so thousands of phones do not hit the server in the same second
-      setTimeout(() => fetchState().catch(() => {}), Math.random() * 2500);
-    }
-    $('closeClock').textContent = fmt(state.closesAt - now);
-  }
-  function showWaiting(title, msg, clock) {
-    $('waiting').style.display = 'block';
-    $('waitTitle').textContent = title; $('waitMsg').textContent = msg;
-    $('openBox').style.display = clock ? 'block' : 'none';
-  }
+<body>
+  <div class="wrap">
+    <main class="panel">
+      <header>
+        <div class="eyebrow">NGUYEN KHUYEN HIGH SCHOOL PRESENTS MarieCurie was here</div>
+        <div class="title">AVENGERS:<br>DOOMSDAY</div>
+        <div class="subtitle">EXCLUSIVE STUDENT SCREENING</div>
+      </header>
 
-  /* ---------- sessions ---------- */
-  function renderSessions() {
-    const root = $('sessions'); root.innerHTML = '';
-    if (!state) return;
-    state.availability.forEach(session => {
-      const card = document.createElement('div'); card.className = 'session';
-      const h = document.createElement('h3'); h.textContent = session.label; card.appendChild(h);
-      const rooms = document.createElement('div'); rooms.className = 'rooms';
-      session.rooms.forEach(r => {
-        const key = session.id + '|' + r.room;
-        const label = document.createElement('label');
-        label.className = 'room' + (r.soldOut ? ' sold' : '') + (selected === key ? ' selected' : '');
-        const radio = document.createElement('input');
-        radio.type = 'radio'; radio.name = 'showRoom'; radio.disabled = r.soldOut; radio.checked = selected === key;
-        radio.addEventListener('change', () => { selected = key; renderSessions(); });
-        const desc = document.createElement('span');
-        const name = document.createElement('span'); name.className = 'rname'; name.textContent = 'Room ' + r.room;
-        const stock = document.createElement('span'); stock.className = 'stock';
-        stock.textContent = r.soldOut ? 'SOLD OUT' : r.remaining + ' / ' + r.capacity + ' tickets available';
-        desc.append(name, stock); label.append(radio, desc); rooms.appendChild(label);
+      <section id="waiting">
+        <div class="kicker">TICKET REGISTRATION</div>
+        <div class="big" id="waitTitle">CONNECTING…</div>
+        <p id="waitMsg">Please keep this page open.</p>
+        <div class="clock" id="openBox" style="display:none;max-width:380px;margin:18px auto 0"><small>REGISTRATION
+            OPENS IN</small><strong id="openClock">--:--:--</strong></div>
+      </section>
+
+      <div class="content" id="registration" style="display:none">
+        <section>
+          <h2>EVENT INFORMATION</h2>
+          <div class="event-grid">
+            <div class="info"><b>Organizers</b><span>Nguyen Khuyen English Department</span></div>
+            <div class="info"><b>Location</b><span>LOTTE Cinema Phú Thọ, Lotte Mart, No. 968, 3 Tháng 2 Street, Phú Thọ,
+                Hồ Chí Minh</span></div>
+            <div class="info"><b>Show dates</b><span>December 26–27, 2026</span></div>
+            <div class="info"><b>Admission fee</b><span>60,000 VND / ticket</span></div>
+          </div>
+          <div class="notice"><b>PLEASE NOTE</b>
+            <ul>
+              <li>This special screening is exclusively for students of Nguyen Khuyen High School.</li>
+              <li>Registration closes at 11:00 PM on December 6, 2026, or earlier if all sessions are fully booked.</li>
+              <li>Each student may register for one ticket only.</li>
+              <li>Seats are not assigned. Seating is on a first-come, first-served basis.</li>
+            </ul>
+          </div>
+        </section>
+        <div class="clock"><small>Registration closes in</small><strong id="closeClock">--:--:--</strong></div>
+
+        <section class="section">
+          <h2>REGISTRATION INFORMATION</h2>
+          <div class="field"><label for="studentClass">Class</label>
+            <select id="studentClass">
+              <option value="">Select your class</option>
+            </select>
+          </div>
+          <div class="field"><label for="fullName">Full name</label>
+            <input id="fullName" maxlength="80" placeholder="Enter your full name" autocomplete="name">
+            <div class="hint">Your name will be automatically capitalized when you finish entering it.</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>SELECT SHOW SESSION <span style="font-size:11px;color:#c7cbd3">(1 TICKET ONLY)</span></h2>
+          <div class="hint" style="margin:-5px 0 13px">Choose one room in one session.
+            <button class="linkbtn" type="button" id="refreshBtn">Refresh availability</button>
+          </div>
+          <div class="sessions" id="sessions"></div>
+        </section>
+
+        <button class="submit" id="submitBtn" type="button">REGISTER MY TICKET</button>
+        <div id="status" class="status"></div>
+        <div class="fineprint">Please check your class and full name carefully before submitting.<br>Organized by Nguyen
+          Khuyen English Department</div>
+      </div>
+
+      <section id="success">
+        <img src="https://mickeyblog.com/wp-content/uploads/2025/12/AvengersDoomsday-Poster.jpeg"
+          alt="Avengers: Doomsday movie poster">
+        <div class="message">
+          <h2>REGISTRATION SUCCESSFUL!</h2>
+          <p id="successText"></p>
+          <p class="ticket" id="ticketText"></p>
+          <p>Please wait for the official ticket list from the English Department.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // >>> Paste the Apps Script Web App URL (ends with /exec) here <<<
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxM3R2uqmHNAUEsSd9yEz7bOkB8TxS49_jluHRpzBApkEm2S_gn0MUluPq3iLnXRWld/exec';
+
+    const $ = id => document.getElementById(id);
+    let state = null, offset = 0, selected = null, submitting = false, pendingRequestId = null;
+    let formShown = false, done = false;
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const serverNow = () => Date.now() + offset;
+    const uuid = () => (crypto.randomUUID ? crypto.randomUUID() :
+      'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+
+    function fmt(ms) {
+      const d = Math.max(0, ms), days = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5),
+        m = Math.floor(d % 36e5 / 6e4), s = Math.floor(d % 6e4 / 1e3);
+      return (days ? days + 'd ' : '') + [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
+    }
+
+    /* ---------- state ---------- */
+    async function fetchState() {
+      const t0 = Date.now();
+      const res = await fetch(API_URL + '?t=' + t0, { cache: 'no-store' });
+      const s = await res.json();
+      const t1 = Date.now();
+      offset = s.serverNow - (t0 + t1) / 2;
+      applyState(s);
+    }
+
+    function applyState(s) {
+      state = s;
+      if (!$('studentClass').dataset.ready && s.classes) {
+        const sel = $('studentClass'); const groups = {};
+        s.classes.forEach(c => { const g = c.slice(0, 2); (groups[g] = groups[g] || []).push(c); });
+        Object.keys(groups).sort().forEach(g => {
+          const og = document.createElement('optgroup'); og.label = 'Grade ' + g;
+          groups[g].forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; og.appendChild(o); });
+          sel.appendChild(og);
+        });
+        sel.dataset.ready = '1';
+      }
+      renderSessions();
+    }
+
+    async function loadStateRetry() {
+      while (!state) {
+        try { await fetchState(); }
+        catch (e) {
+          $('waitTitle').textContent = 'RECONNECTING…';
+          $('waitMsg').textContent = 'Please keep this page open. Retrying automatically.';
+          await sleep(2000 + Math.random() * 2000);
+        }
+      }
+    }
+
+    /* ---------- screens ---------- */
+    function tick() {
+      if (!state || done) return;
+      const now = serverNow();
+      if (state.allSoldOut || now >= state.closesAt) {
+        showWaiting('REGISTRATION CLOSED', 'Registration is closed or all tickets have been booked.', false);
+        $('registration').style.display = 'none'; formShown = false; return;
+      }
+      if (now < state.opensAt) {
+        showWaiting('PLEASE WAIT', 'The form opens automatically at 10:00 AM on December 5, 2026. Keep this page open.', true);
+        $('openClock').textContent = fmt(state.opensAt - now);
+        return;
+      }
+      if (!formShown) {
+        formShown = true;
+        $('waiting').style.display = 'none';
+        $('registration').style.display = 'block';
+        // spread the first availability refresh so thousands of phones do not hit the server in the same second
+        setTimeout(() => fetchState().catch(() => { }), Math.random() * 2500);
+      }
+      $('closeClock').textContent = fmt(state.closesAt - now);
+    }
+    function showWaiting(title, msg, clock) {
+      $('waiting').style.display = 'block';
+      $('waitTitle').textContent = title; $('waitMsg').textContent = msg;
+      $('openBox').style.display = clock ? 'block' : 'none';
+    }
+
+    /* ---------- sessions ---------- */
+    function renderSessions() {
+      const root = $('sessions'); root.innerHTML = '';
+      if (!state) return;
+      state.availability.forEach(session => {
+        const card = document.createElement('div'); card.className = 'session';
+        const h = document.createElement('h3'); h.textContent = session.label; card.appendChild(h);
+        const rooms = document.createElement('div'); rooms.className = 'rooms';
+        session.rooms.forEach(r => {
+          const key = session.id + '|' + r.room;
+          const label = document.createElement('label');
+          label.className = 'room' + (r.soldOut ? ' sold' : '') + (selected === key ? ' selected' : '');
+          const radio = document.createElement('input');
+          radio.type = 'radio'; radio.name = 'showRoom'; radio.disabled = r.soldOut; radio.checked = selected === key;
+          radio.addEventListener('change', () => { selected = key; renderSessions(); });
+          const desc = document.createElement('span');
+          const name = document.createElement('span'); name.className = 'rname'; name.textContent = 'Room ' + r.room;
+          const stock = document.createElement('span'); stock.className = 'stock';
+          stock.textContent = r.soldOut ? 'SOLD OUT' : r.remaining + ' / ' + r.capacity + ' tickets available';
+          desc.append(name, stock); label.append(radio, desc); rooms.appendChild(label);
+        });
+        card.appendChild(rooms); root.appendChild(card);
       });
-      card.appendChild(rooms); root.appendChild(card);
-    });
-  }
-
-  /* ---------- submit ---------- */
-  function showStatus(msg, type) { const b = $('status'); b.textContent = msg; b.className = 'status ' + type; }
-
-  function titleCase(v) {
-    return String(v || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi-VN')
-      .replace(/(^|[\s-])(\p{L})/gu, (m, sep, l) => sep + l.toLocaleUpperCase('vi-VN'));
-  }
-  $('fullName').addEventListener('blur', () => { $('fullName').value = titleCase($('fullName').value); });
-  $('refreshBtn').addEventListener('click', () => fetchState().catch(() => showStatus('Could not refresh. Please try again.', 'error')));
-  $('submitBtn').addEventListener('click', submit);
-
-  async function send(payload) {
-    for (let i = 0; i < 40; i++) {
-      try {
-        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-        const d = await res.json();
-        if (d.ok || (d.code !== 'BUSY' && d.code !== 'ERROR')) return d;
-      } catch (e) { /* network hiccup: retry with the same requestId */ }
-      showStatus('The system is processing many requests. Please do not close this page… (attempt ' + (i + 2) + ')', 'loading');
-      await sleep(Math.min(2000 + i * 400, 7000) + Math.random() * 2500);
     }
-    return { ok: false, code: 'TIMEOUT', message: 'We could not confirm your registration. Press the button again — your earlier attempt will not be duplicated.' };
-  }
 
-  async function submit() {
-    if (submitting) return;
-    if (!selected) return showStatus('Please select one available show session and room.', 'error');
-    $('fullName').value = titleCase($('fullName').value);
-    const studentClass = $('studentClass').value, fullName = $('fullName').value;
-    if (!studentClass || !fullName) return showStatus('Please select your class and enter your full name.', 'error');
+    /* ---------- submit ---------- */
+    function showStatus(msg, type) { const b = $('status'); b.textContent = msg; b.className = 'status ' + type; }
 
-    const [sessionId, room] = selected.split('|');
-    if (!pendingRequestId) pendingRequestId = uuid();
-    const btn = $('submitBtn');
-    submitting = true; btn.disabled = true; btn.textContent = 'SUBMITTING…';
-    showStatus('Securing your ticket…', 'loading');
-
-    const d = await send({ requestId: pendingRequestId, studentClass, fullName, sessionId, roomNumber: Number(room) });
-    submitting = false;
-
-    if (d.ok) {
-      done = true;
-      $('registration').style.display = 'none'; $('waiting').style.display = 'none'; $('success').style.display = 'block';
-      $('successText').textContent = 'Congratulations, ' + d.fullName + ' (' + d.studentClass + '), your ticket has been successfully registered!';
-      $('ticketText').textContent = d.sessionLabel + ' • ' + d.room;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+    function titleCase(v) {
+      return String(v || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi-VN')
+        .replace(/(^|[\s-])(\p{L})/gu, (m, sep, l) => sep + l.toLocaleUpperCase('vi-VN'));
     }
-    btn.disabled = false; btn.textContent = 'REGISTER MY TICKET';
-    if (d.code !== 'TIMEOUT') pendingRequestId = null;   // keep the id only when the outcome is unknown
-    if (d.code === 'SOLD_OUT') { selected = null; if (d.state) applyState(d.state); }
-    showStatus(d.message || 'Registration failed. Please try again.', 'error');
-  }
+    $('fullName').addEventListener('blur', () => { $('fullName').value = titleCase($('fullName').value); });
+    $('refreshBtn').addEventListener('click', () => fetchState().catch(() => showStatus('Could not refresh. Please try again.', 'error')));
+    $('submitBtn').addEventListener('click', submit);
 
-  /* ---------- start ---------- */
-  setInterval(tick, 250);
-  loadStateRetry().then(tick);
-</script>
+    async function send(payload) {
+      for (let i = 0; i < 40; i++) {
+        try {
+          const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+          const d = await res.json();
+          if (d.ok || (d.code !== 'BUSY' && d.code !== 'ERROR')) return d;
+        } catch (e) { /* network hiccup: retry with the same requestId */ }
+        showStatus('The system is processing many requests. Please do not close this page… (attempt ' + (i + 2) + ')', 'loading');
+        await sleep(Math.min(2000 + i * 400, 7000) + Math.random() * 2500);
+      }
+      return { ok: false, code: 'TIMEOUT', message: 'We could not confirm your registration. Press the button again — your earlier attempt will not be duplicated.' };
+    }
+
+    async function submit() {
+      if (submitting) return;
+      if (!selected) return showStatus('Please select one available show session and room.', 'error');
+      $('fullName').value = titleCase($('fullName').value);
+      const studentClass = $('studentClass').value, fullName = $('fullName').value;
+      if (!studentClass || !fullName) return showStatus('Please select your class and enter your full name.', 'error');
+
+      const [sessionId, room] = selected.split('|');
+      if (!pendingRequestId) pendingRequestId = uuid();
+      const btn = $('submitBtn');
+      submitting = true; btn.disabled = true; btn.textContent = 'SUBMITTING…';
+      showStatus('Securing your ticket…', 'loading');
+
+      const d = await send({ requestId: pendingRequestId, studentClass, fullName, sessionId, roomNumber: Number(room) });
+      submitting = false;
+
+      if (d.ok) {
+        done = true;
+        $('registration').style.display = 'none'; $('waiting').style.display = 'none'; $('success').style.display = 'block';
+        $('successText').textContent = 'Congratulations, ' + d.fullName + ' (' + d.studentClass + '), your ticket has been successfully registered!';
+        $('ticketText').textContent = d.sessionLabel + ' • ' + d.room;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      btn.disabled = false; btn.textContent = 'REGISTER MY TICKET';
+      if (d.code !== 'TIMEOUT') pendingRequestId = null;   // keep the id only when the outcome is unknown
+      if (d.code === 'SOLD_OUT') { selected = null; if (d.state) applyState(d.state); }
+      showStatus(d.message || 'Registration failed. Please try again.', 'error');
+    }
+
+    /* ---------- start ---------- */
+    setInterval(tick, 250);
+    loadStateRetry().then(tick);
+  </script>
 </body>
+
 </html>
