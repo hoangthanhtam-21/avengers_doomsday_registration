@@ -187,6 +187,10 @@
   function tick() {
     if (!state || done) return;
     const now = serverNow();
+    if (state.paused) {
+      showWaiting('REGISTRATION PAUSED', 'Registration is temporarily paused by the organizer. Please wait for an announcement and keep this page open.', false);
+      $('registration').style.display = 'none'; formShown = false; return;
+    }
     if (state.allSoldOut || now >= state.closesAt) {
       showWaiting('REGISTRATION CLOSED', 'Registration is closed or all tickets have been booked.', false);
       $('registration').style.display = 'none'; formShown = false; return;
