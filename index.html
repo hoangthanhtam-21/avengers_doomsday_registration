@@ -84,12 +84,12 @@
       <div class="event-grid">
         <div class="info"><b>Organizers</b><span>Nguyen Khuyen English Department</span></div>
         <div class="info"><b>Location</b><span>LOTTE Cinema Phú Thọ, Lotte Mart, No. 968, 3 Tháng 2 Street, Phú Thọ, Hồ Chí Minh</span></div>
-        <div class="info"><b>Show dates</b><span>December 26–27, 2026</span></div>
+        <div class="info"><b>Show dates</b><span>December 19–20, 2026</span></div>
         <div class="info"><b>Admission fee</b><span>60,000 VND / ticket</span></div>
       </div>
       <div class="notice"><b>PLEASE NOTE</b><ul>
         <li>This special screening is exclusively for students of Nguyen Khuyen High School.</li>
-        <li>Registration closes at 11:00 PM on December 6, 2026, or earlier if all sessions are fully booked.</li>
+        <li id="closeNote">Registration closes at 11:00 PM on December 6, 2026, or earlier if all sessions are fully booked.</li>
         <li>Each student may register for one ticket only.</li>
         <li>Seats are not assigned. Seating is on a first-come, first-served basis.</li>
       </ul></div>
@@ -102,6 +102,7 @@
         <select id="studentClass"><option value="">Select your class</option></select></div>
       <div class="field"><label for="fullName">Full name</label>
         <input id="fullName" maxlength="80" placeholder="Enter your full name" autocomplete="name">
+        <div class="hint">Enter your name exactly as in the school's class list (accents are optional).</div>
         <div class="hint">Your name will be automatically capitalized when you finish entering it.</div></div>
     </section>
 
@@ -180,6 +181,9 @@
   }
 
   /* ---------- screens ---------- */
+  function fmtVN(ms) {
+    return new Date(ms).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  }
   function tick() {
     if (!state || done) return;
     const now = serverNow();
@@ -188,7 +192,7 @@
       $('registration').style.display = 'none'; formShown = false; return;
     }
     if (now < state.opensAt) {
-      showWaiting('PLEASE WAIT', 'The form opens automatically at 10:00 AM on December 5, 2026. Keep this page open.', true);
+      showWaiting('PLEASE WAIT', 'The form opens automatically at ' + fmtVN(state.opensAt) + '. Keep this page open.', true);
       $('openClock').textContent = fmt(state.opensAt - now);
       return;
     }
@@ -200,6 +204,7 @@
       setTimeout(() => fetchState().catch(() => {}), Math.random() * 2500);
     }
     $('closeClock').textContent = fmt(state.closesAt - now);
+    $('closeNote').textContent = 'Registration closes at ' + fmtVN(state.closesAt) + ', or earlier if all sessions are fully booked.';
   }
   function showWaiting(title, msg, clock) {
     $('waiting').style.display = 'block';
